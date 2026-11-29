@@ -1,0 +1,9 @@
+# środowisko wirtualne – odtwarzamy je z requirements.txt, nie wersjonujemy
+.venv/
+
+# pliki tymczasowe Pythona i notebooków
+__pycache__/
+.ipynb_checkpoints/
+
+# dane pobrane ze StatsBomb – duże, można je pobrać ponownie
+data/
