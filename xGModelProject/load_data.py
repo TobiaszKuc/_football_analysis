@@ -39,13 +39,15 @@ def load_matches():
     matches = pd.concat(one_league_matches, ignore_index = True)
     return matches
 
-#returns shots of every match one by one
+#returns shots of a single match
 def load_shots(match_id):
     
     events = sb.events(match_id=match_id)
     only_shots = events[events["type"] == "Shot"]
     only_shot_stats = only_shots.reindex(columns=columns_to_pick_shots)
     return only_shot_stats
+
+#returns shots of every match one by one
 
 def load_all_shots(matches):
     one_match_shots = [] 
@@ -72,7 +74,7 @@ def load_all_shots(matches):
         logging.warning(f"Failed matches: {failed_matches}")
 
     all_shots = pd.concat(one_match_shots, ignore_index=True)
-    match_info = matches[["match_id", "match_date", "competition_name", "home_score", "away_score"]]
+    match_info = matches[columns_to_pick_matches]
     all_shots = pd.merge(
         left = all_shots,
         right = match_info,
